@@ -1,799 +1,869 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeVision | ویرایشگر آنلاین حرفه‌ای کد</title>
-    <!-- Font Awesome 6 (Free Icons) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Font: Vazir + Inter for modern look -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Vazir:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeVision Pro | Online Code Playground</title>
 
-        body {
-            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
-            font-family: 'Vazir', 'Inter', sans-serif;
-            color: #eef4ff;
-            height: 100vh;
-            overflow: hidden;
-            direction: rtl;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-        /* Scrollbar Modern */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1e2436;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #4f46e5;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #6366f1;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
 
-        /* Main Layout */
-        .app-container {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
+<style>
+:root{
+    --bg-0:#0a0d16;
+    --panel:rgba(15,19,33,.72);
+    --border:rgba(124,110,255,.22);
+    --border-strong:rgba(124,110,255,.5);
+    --accent-1:#6d5bff;
+    --accent-2:#a855f7;
+    --text-hi:#f3f4fb;
+    --text-mid:#aab0c6;
+    --text-low:#5c6480;
+    --ok:#2fd480;
+    --warn:#f5b942;
+    --err:#ff5d7a;
+    --radius-lg:22px;
+    --font-ui:'Inter','Vazirmatn',sans-serif;
+    --font-code:'JetBrains Mono','Fira Code',monospace;
+}
+body.lang-fa{ --font-ui:'Vazirmatn','Inter',sans-serif; }
+*{margin:0;padding:0;box-sizing:border-box;}
+@media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+body{
+    background:
+        radial-gradient(circle at 15% 0%, rgba(109,91,255,.16), transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(34,211,238,.10), transparent 45%),
+        var(--bg-0);
+    font-family:var(--font-ui);
+    color:var(--text-hi);
+    height:100vh;
+    overflow:hidden;
+}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#3a3f5c;border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent-1);}
 
-        /* Header Glassmorphic */
-        .header {
-            background: rgba(18, 25, 45, 0.75);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(79, 70, 229, 0.3);
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            z-index: 10;
-        }
+.app{display:flex;flex-direction:column;height:100vh;}
 
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .logo-icon {
-            background: linear-gradient(135deg, #4f46e5, #a855f7);
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 14px;
-            font-size: 1.8rem;
-            box-shadow: 0 5px 15px rgba(79,70,229,0.4);
-        }
-        .logo-text {
-            font-weight: 700;
-            font-size: 1.45rem;
-            background: linear-gradient(120deg, #fff, #c084fc);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: -0.5px;
-        }
+.header{
+    background:rgba(13,16,28,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:10px 22px;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;
+    z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.15rem;color:#fff;
+    box-shadow:0 6px 16px rgba(109,91,255,.45);
+    flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+.brand-text b{
+    font-size:1.15rem;font-weight:800;letter-spacing:-.3px;
+    background:linear-gradient(120deg,#fff,#c9b6ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-text span{font-size:.68rem;color:var(--text-low);font-family:var(--font-code);letter-spacing:.5px;}
 
-        .badge {
-            background: #1e293b;
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            border: 1px solid #4f46e5;
-            color: #cbd5e6;
-        }
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.seg{
+    display:flex;align-items:center;gap:2px;
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+    border-radius:12px;padding:3px;
+}
+.seg button{
+    background:transparent;border:none;color:var(--text-mid);
+    width:30px;height:30px;border-radius:9px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:.8rem;
+    transition:.15s;
+}
+.seg button:hover{background:rgba(124,110,255,.16);color:#fff;}
+.seg .zoom-val{font-family:var(--font-code);font-size:.72rem;color:var(--text-mid);width:34px;text-align:center;}
 
-        .btn-group {
-            display: flex;
-            gap: 12px;
-        }
-        .btn-run {
-            background: linear-gradient(95deg, #4f46e5, #7c3aed);
-            border: none;
-            padding: 8px 24px;
-            border-radius: 40px;
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(79,70,229,0.4);
-        }
-        .btn-run:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(95deg, #6366f1, #8b5cf6);
-            box-shadow: 0 8px 20px rgba(99,102,241,0.5);
-        }
-        .btn-reset {
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid #334155;
-            padding: 8px 20px;
-            border-radius: 40px;
-            font-family: inherit;
-            font-weight: 500;
-            color: #cbd5e1;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-reset:hover {
-            background: #1e293b;
-            border-color: #4f46e5;
-            color: white;
-        }
+.lang-switch{padding:3px;gap:2px;}
+.lang-btn{
+    background:transparent;border:none;color:var(--text-mid);
+    padding:6px 10px;border-radius:8px;font-family:var(--font-code);
+    font-size:.68rem;font-weight:700;cursor:pointer;transition:.15s;letter-spacing:.5px;
+}
+.lang-btn:hover{color:#fff;background:rgba(124,110,255,.16);}
+.lang-btn.active{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));color:#fff;}
 
-        /* Main Panel: Editor & Preview */
-        .main-panel {
-            display: flex;
-            flex: 1;
-            gap: 12px;
-            padding: 16px 20px;
-            overflow: hidden;
-            background: transparent;
-        }
+.toggle-pill{
+    display:flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.03);border:1px solid var(--border);
+    border-radius:40px;padding:5px 12px;cursor:pointer;user-select:none;
+    font-size:.75rem;color:var(--text-mid);transition:.2s;
+}
+.toggle-pill:hover{border-color:var(--border-strong);}
+.toggle-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--text-low);transition:.2s;flex-shrink:0;}
+.toggle-pill.active{color:var(--text-hi);border-color:var(--accent-1);background:rgba(109,91,255,.12);}
+.toggle-pill.active .dot{background:var(--ok);box-shadow:0 0 8px var(--ok);}
 
-        /* Editor Card */
-        .editor-card {
-            flex: 1.2;
-            background: rgba(12, 18, 28, 0.7);
-            backdrop-filter: blur(4px);
-            border-radius: 28px;
-            border: 1px solid rgba(79, 70, 229, 0.25);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
-            transition: all 0.2s;
-        }
+.btn{
+    border:none;border-radius:40px;font-family:inherit;font-weight:600;
+    font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:8px;
+    transition:.18s;padding:9px 18px;
+}
+.btn-primary{
+    background:linear-gradient(95deg,var(--accent-1),var(--accent-2));
+    color:#fff;box-shadow:0 6px 16px rgba(109,91,255,.4);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(109,91,255,.5);}
+.btn-primary:active{transform:translateY(0) scale(.98);}
+.btn-ghost{
+    background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-mid);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.07);color:#fff;border-color:var(--border-strong);}
 
-        .card-header {
-            padding: 14px 20px;
-            background: rgba(0, 0, 0, 0.3);
-            border-bottom: 1px solid #2d3748;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 500;
-        }
-        .card-header .header-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .card-header i {
-            color: #a78bfa;
-        }
+.main{
+    display:flex;flex:1;gap:0;padding:14px 18px;overflow:hidden;
+}
+.panel{
+    background:var(--panel);
+    backdrop-filter:blur(6px);
+    border-radius:var(--radius-lg);
+    border:1px solid var(--border);
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 22px 40px -18px rgba(0,0,0,.55);
+    min-width:220px;
+}
+.editor-panel{flex:1.15;}
+.preview-panel{flex:1.55;}
 
-        .editor-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.divider{
+    width:14px;flex-shrink:0;cursor:col-resize;
+    display:flex;align-items:center;justify-content:center;
+}
+.divider::after{
+    content:'';width:4px;height:38px;border-radius:4px;
+    background:var(--border);transition:.15s;
+}
+.divider:hover::after,.divider.dragging::after{background:var(--accent-1);width:5px;}
 
-        .btn-action {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(79, 70, 229, 0.25);
-            color: #cbd5e6;
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-action:hover {
-            background: #4f46e5;
-            border-color: #6366f1;
-            color: white;
-            transform: translateY(-1px);
-        }
+.panel-head{
+    padding:12px 18px;background:rgba(0,0,0,.28);
+    border-bottom:1px solid rgba(124,110,255,.14);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    flex-shrink:0;
+}
+.panel-head .title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.88rem;}
+.panel-head .title i{color:var(--accent-2);}
+.panel-actions{display:flex;align-items:center;gap:7px;}
+.icon-btn{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    color:var(--text-mid);width:30px;height:30px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:.15s;font-size:.8rem;position:relative;
+}
+.icon-btn:hover{background:var(--accent-1);border-color:var(--accent-1);color:#fff;transform:translateY(-1px);}
 
-        .code-area {
-            flex: 1;
-            padding: 14px;
-            display: flex;
-        }
+.live-badge{
+    display:flex;align-items:center;gap:7px;
+    background:rgba(47,212,128,.1);padding:5px 12px;border-radius:40px;
+    font-size:.68rem;border:1px solid rgba(47,212,128,.3);color:#7be3ac;
+    font-family:var(--font-code);
+}
+.live-dot{width:7px;height:7px;background:var(--ok);border-radius:50%;animation:pulse 1.6s infinite;}
+@keyframes pulse{0%{opacity:.4;transform:scale(.75);}100%{opacity:1;transform:scale(1.15);}}
+.live-badge.paused{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.3);color:#f5d18a;}
+.live-badge.paused .live-dot{background:var(--warn);animation:none;}
 
-        /* Editor Wrapper with Line Numbers */
-        .editor-container {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            background: #0b0f17;
-            border-radius: 20px;
-            border: 1px solid #1e293b;
-            overflow: hidden;
-            direction: ltr; /* نوشتن کدهای انگلیسی چپ به راست */
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .editor-container:focus-within {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 1px #4f46e5;
-        }
+.editor-body{flex:1;position:relative;overflow:hidden;}
+.CodeMirror{
+    height:100% !important;font-family:var(--font-code) !important;
+    font-size:var(--code-size,14px);line-height:1.6;direction:ltr;
+    background:#0c0f19 !important;padding:6px 0;
+}
+.CodeMirror-gutters{background:#0a0d16 !important;border-right:1px solid rgba(124,110,255,.12) !important;}
+.CodeMirror-linenumber{color:#4a5170 !important;}
+.CodeMirror-activeline-background{background:rgba(124,110,255,.07) !important;}
+.CodeMirror-selected{background:rgba(109,91,255,.28) !important;}
 
-        .line-numbers {
-            width: 45px;
-            padding: 18px 8px 18px 0;
-            text-align: right;
-            font-family: 'Fira Code', 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            color: #4b5563;
-            background: #080c14;
-            border-right: 1px solid #1e293b;
-            user-select: none;
-            overflow: hidden;
-            white-space: pre;
-        }
+.preview-body{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:12px 14px 14px;gap:10px;}
+.iframe-wrap{
+    flex:1;background:#fff;border-radius:16px;overflow:hidden;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);border:1px solid rgba(124,110,255,.16);
+    position:relative;min-height:0;
+}
+#resultFrame{width:100%;height:100%;border:none;background:#fff;}
+.frame-overlay{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,13,22,.9);color:var(--text-mid);font-size:.85rem;gap:10px;
+    flex-direction:column;pointer-events:none;opacity:0;transition:.2s;
+}
+.frame-overlay.show{opacity:1;}
 
-        textarea {
-            flex: 1;
-            height: 100%;
-            background: transparent;
-            color: #e2e8f0;
-            border: none;
-            padding: 18px 14px;
-            font-family: 'Fira Code', 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            resize: none;
-            outline: none;
-            white-space: pre;
-            overflow-wrap: normal;
-            overflow-x: auto;
-            direction: ltr;
-        }
+.console-panel{
+    height:150px;flex-shrink:0;background:#0a0d16;border-radius:14px;
+    border:1px solid rgba(124,110,255,.16);display:flex;flex-direction:column;
+    overflow:hidden;transition:height .2s ease;
+}
+.console-panel.collapsed{height:38px;}
+.console-head{
+    padding:8px 14px;display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,255,255,.02);border-bottom:1px solid rgba(124,110,255,.1);
+    flex-shrink:0;cursor:pointer;user-select:none;
+}
+.console-head .title{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--text-mid);font-family:var(--font-code);}
+.console-count{
+    background:var(--err);color:#fff;font-size:.62rem;font-weight:700;
+    padding:1px 7px;border-radius:20px;display:none;
+}
+.console-count.show{display:inline-block;}
+.console-body{flex:1;overflow-y:auto;padding:4px 0;font-family:var(--font-code);font-size:.76rem;}
+.console-line{
+    padding:5px 14px;display:flex;gap:9px;border-bottom:1px solid rgba(255,255,255,.03);
+    direction:ltr;text-align:left;line-height:1.45;word-break:break-word;
+}
+.console-line i{margin-top:2px;flex-shrink:0;}
+.console-line.log{color:#cbd2e8;}
+.console-line.warn{color:var(--warn);background:rgba(245,185,66,.06);}
+.console-line.error{color:var(--err);background:rgba(255,93,122,.07);}
+.console-empty{padding:14px;color:var(--text-low);font-size:.75rem;text-align:center;}
 
-        /* Preview Card */
-        .preview-card {
-            flex: 1.8;
-            background: rgba(12, 18, 28, 0.7);
-            backdrop-filter: blur(4px);
-            border-radius: 28px;
-            border: 1px solid rgba(79, 70, 229, 0.25);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
-        }
+.statusbar{
+    padding:7px 22px;background:rgba(10,13,22,.85);border-top:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:.72rem;color:var(--text-low);font-family:var(--font-code);flex-shrink:0;
+    flex-wrap:wrap;gap:6px;
+}
+.statusbar .save-state{display:flex;align-items:center;gap:6px;}
+.statusbar .save-state i{color:var(--ok);}
+.status-group{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
 
-        .preview-header {
-            padding: 14px 20px;
-            background: rgba(0, 0, 0, 0.3);
-            border-bottom: 1px solid #2d3748;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .live-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #16a34a20;
-            padding: 4px 12px;
-            border-radius: 60px;
-            font-size: 0.7rem;
-            border: 1px solid #22c55e40;
-        }
-        .live-dot {
-            width: 10px;
-            height: 10px;
-            background: #22c55e;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { opacity: 0.4; transform: scale(0.8);}
-            100% { opacity: 1; transform: scale(1.2);}
-        }
+.mobile-tabs{display:none;gap:8px;padding:0 18px 10px;}
+.mobile-tabs button{
+    flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);
+    background:rgba(255,255,255,.03);color:var(--text-mid);font-family:inherit;
+    font-weight:600;font-size:.8rem;cursor:pointer;
+}
+.mobile-tabs button.active{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));color:#fff;border-color:transparent;}
 
-        .iframe-wrapper {
-            flex: 1;
-            background: white;
-            border-radius: 20px;
-            margin: 12px 16px 20px 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            border: 1px solid #2d3748;
-        }
+.toast{
+    position:fixed;bottom:22px;inset-inline-start:22px;
+    background:rgba(20,24,38,.95);backdrop-filter:blur(10px);
+    color:var(--text-hi);padding:11px 20px;border-radius:40px;font-size:.83rem;
+    z-index:1000;box-shadow:0 14px 30px rgba(0,0,0,.4);border:1px solid var(--border-strong);
+    display:flex;align-items:center;gap:9px;
+    transform:translateY(90px);opacity:0;pointer-events:none;
+    transition:.35s cubic-bezier(.175,.885,.32,1.275);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast i{color:var(--ok);}
+.toast.err i{color:var(--err);}
 
-        #resultFrame {
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: white;
-        }
+[data-tip]{position:relative;}
+[data-tip]::before{
+    content:attr(data-tip);position:absolute;bottom:130%;left:50%;
+    transform:translateX(-50%) translateY(4px);
+    background:#1a1f33;color:#f1f5f9;padding:5px 11px;border-radius:8px;
+    font-size:.7rem;white-space:nowrap;opacity:0;pointer-events:none;
+    transition:.15s;border:1px solid var(--border);z-index:100;
+}
+[data-tip]:hover::before{opacity:1;transform:translateX(-50%) translateY(0);}
 
-        /* Modern Notification */
-        .custom-notification {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(16, 185, 129, 0.95);
-            backdrop-filter: blur(8px);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            z-index: 1000;
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform: translateY(100px);
-            opacity: 0;
-            pointer-events: none;
-        }
-        .custom-notification.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        /* Responsive Layout */
-        @media (max-width: 860px) {
-            .main-panel {
-                flex-direction: column;
-            }
-            .editor-card, .preview-card {
-                min-height: 45%;
-            }
-            .header {
-                padding: 12px;
-            }
-            .logo-text {
-                font-size: 1.1rem;
-            }
-        }
-
-        /* Tooltips Center-aligned with Slide Animation */
-        [data-tooltip] {
-            position: relative;
-        }
-        [data-tooltip]:before {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 130%;
-            left: 50%;
-            transform: translateX(-50%) translateY(5px);
-            background: #1e293b;
-            color: #f1f5f9;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.2s ease;
-            font-family: 'Vazir', sans-serif;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            border: 1px solid rgba(79, 70, 229, 0.2);
-            z-index: 100;
-        }
-        [data-tooltip]:hover:before {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    </style>
+@media (max-width: 900px){
+    .main{flex-direction:column;padding:10px 12px;gap:10px;}
+    .divider{display:none;}
+    .editor-panel,.preview-panel{flex:1 !important;width:auto !important;display:none;min-height:0;}
+    .editor-panel.mobile-active,.preview-panel.mobile-active{display:flex;}
+    .mobile-tabs{display:flex;}
+    .brand-text span{display:none;}
+    .toolbar{gap:6px;}
+    .seg:not(.lang-switch){display:none;}
+}
+</style>
 </head>
 <body>
-<div class="app-container">
+<div class="app">
+
     <div class="header">
-        <div class="logo-section">
-            <div class="logo-icon">
-                <i class="fas fa-code"></i>
+        <div class="brand">
+            <div class="brand-mark"><i class="fas fa-code"></i></div>
+            <div class="brand-text">
+                <b data-i18n="brandTitle">CodeVision Pro</b>
+                <span data-i18n="brandSub">HTML · CSS · JS PLAYGROUND</span>
             </div>
-            <div class="logo-text">کدویژن · CodeVision</div>
-            <div class="badge"><i class="fas fa-sync-alt"></i> Live Editor</div>
         </div>
-        <div class="btn-group">
-            <button class="btn-reset" id="resetBtn" data-tooltip="بارگذاری مجدد مثال پیش‌فرض">
-                <i class="fas fa-undo-alt"></i> نمونه کد
+
+        <div class="toolbar">
+            <div class="seg lang-switch" data-i18n-tip="languageLabel" data-tip="Language">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="de">DE</button>
+                <button class="lang-btn" data-lang="fa">FA</button>
+            </div>
+
+            <div class="seg" data-i18n-tip="fontSizeTip" data-tip="Font size">
+                <button id="zoomOut"><i class="fas fa-minus"></i></button>
+                <span class="zoom-val" id="zoomVal">14px</span>
+                <button id="zoomIn"><i class="fas fa-plus"></i></button>
+            </div>
+
+            <div class="toggle-pill active" id="autoRunToggle" data-i18n-tip="autoRunTip" data-tip="Run automatically while typing">
+                <span class="dot"></span> <span data-i18n="autoRun">Auto-run</span>
+            </div>
+
+            <button class="btn btn-ghost" id="clearBtn">
+                <i class="fas fa-file"></i> <span data-i18n="newBtn">New</span>
             </button>
-            <button class="btn-run" id="runBtn">
-                <i class="fas fa-play"></i> اجرا & نمایش
+            <button class="btn btn-ghost" id="resetBtn">
+                <i class="fas fa-undo-alt"></i> <span data-i18n="sampleCode">Sample code</span>
+            </button>
+            <button class="btn btn-primary" id="runBtn">
+                <i class="fas fa-play"></i> <span data-i18n="run">Run</span>
             </button>
         </div>
     </div>
 
-    <div class="main-panel">
-        <!-- بخش ادیتور کد -->
-        <div class="editor-card">
-            <div class="card-header">
-                <div class="header-title">
-                    <i class="fas fa-pen-ruler"></i> 
-                    <span>ویرایشگر کد (HTML / CSS / JS)</span>
-                </div>
-                <div class="editor-actions">
-                    <button class="btn-action" id="copyBtn" data-tooltip="کپی کردن کد">
-                        <i class="fas fa-copy"></i>
-                    </button>
-                    <button class="btn-action" id="downloadBtn" data-tooltip="دانلود فایل HTML">
-                        <i class="fas fa-download"></i>
-                    </button>
-                    <span style="font-size: 0.75rem; color: #a78bfa; display: flex; align-items: center; gap: 4px; margin-right: 8px;">
-                        <i class="fas fa-magic"></i> خروجی زنده
-                    </span>
+    <div class="mobile-tabs">
+        <button class="active" id="tabEditor"><i class="fas fa-pen-ruler"></i> <span data-i18n="tabEditor">Editor</span></button>
+        <button id="tabPreview"><i class="fas fa-desktop"></i> <span data-i18n="tabPreview">Preview</span></button>
+    </div>
+
+    <div class="main">
+        <div class="panel editor-panel mobile-active" id="editorPanel">
+            <div class="panel-head">
+                <div class="title"><i class="fas fa-pen-ruler"></i> <span data-i18n="codeEditor">Code Editor</span></div>
+                <div class="panel-actions">
+                    <button class="icon-btn" id="copyBtn" data-i18n-tip="copyTip" data-tip="Copy code"><i class="fas fa-copy"></i></button>
+                    <button class="icon-btn" id="downloadBtn" data-i18n-tip="downloadTip" data-tip="Download HTML"><i class="fas fa-download"></i></button>
                 </div>
             </div>
-            <div class="code-area">
-                <div class="editor-container">
-                    <div class="line-numbers" id="lineNumbers">1</div>
-                    <textarea id="codeEditor" spellcheck="false" placeholder="کد HTML، CSS و جاوااسکریپت خود را اینجا بنویسید..."></textarea>
-                </div>
+            <div class="editor-body">
+                <textarea id="codeEditor"></textarea>
             </div>
         </div>
 
-        <!-- بخش خروجی زنده / پریویو -->
-        <div class="preview-card">
-            <div class="preview-header">
-                <span><i class="fas fa-desktop"></i> خروجی تصویری</span>
-                <div class="live-badge">
-                    <span class="live-dot"></span>
-                    <span>لایو پریویو</span>
+        <div class="divider" id="divider"></div>
+
+        <div class="panel preview-panel" id="previewPanel">
+            <div class="panel-head">
+                <div class="title"><i class="fas fa-desktop"></i> <span data-i18n="livePreview">Live Preview</span></div>
+                <div class="panel-actions">
+                    <span class="live-badge" id="liveBadge"><span class="live-dot"></span><span data-i18n="live">Live</span></span>
+                    <button class="icon-btn" id="fullscreenBtn" data-i18n-tip="fullscreenTip" data-tip="Fullscreen"><i class="fas fa-expand"></i></button>
+                    <button class="icon-btn" id="refreshBtn" data-i18n-tip="reloadTip" data-tip="Reload"><i class="fas fa-rotate"></i></button>
                 </div>
             </div>
-            <div class="iframe-wrapper">
-                <iframe id="resultFrame" title="output" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads"></iframe>
+            <div class="preview-body">
+                <div class="iframe-wrap">
+                    <iframe id="resultFrame" title="output" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads"></iframe>
+                    <div class="frame-overlay" id="frameOverlay"><i class="fas fa-spinner fa-spin"></i><span data-i18n="loading">Loading…</span></div>
+                </div>
+                <div class="console-panel" id="consolePanel">
+                    <div class="console-head" id="consoleHead">
+                        <div class="title"><i class="fas fa-terminal"></i> <span data-i18n="console">Console</span> <span class="console-count" id="consoleCount">0</span></div>
+                        <div class="panel-actions" onclick="event.stopPropagation()">
+                            <button class="icon-btn" id="clearConsoleBtn" data-i18n-tip="clearConsoleTip" data-tip="Clear console" style="width:26px;height:26px;font-size:.7rem;"><i class="fas fa-broom"></i></button>
+                            <button class="icon-btn" id="toggleConsoleBtn" style="width:26px;height:26px;font-size:.7rem;"><i class="fas fa-chevron-down"></i></button>
+                        </div>
+                    </div>
+                    <div class="console-body" id="consoleBody">
+                        <div class="console-empty" data-i18n="consoleEmpty">console.log output and script errors will appear here</div>
+                    </div>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div class="statusbar">
+        <div class="status-group">
+            <span class="save-state"><i class="fas fa-check-circle" id="saveIcon"></i> <span id="saveState" data-i18n="saved">Saved</span></span>
+            <span id="charCount">0 characters</span>
+            <span id="lineCount">1 lines</span>
+        </div>
+        <div class="status-group">
+            <span><i class="fas fa-keyboard"></i> <span data-i18n="shortcuts">Ctrl+Enter to run · Ctrl+S to download</span></span>
         </div>
     </div>
 </div>
 
 <script>
-    // دریافت عناصر DOM
-    const editorTextarea = document.getElementById('codeEditor');
-    const resultFrame = document.getElementById('resultFrame');
-    const runBtn = document.getElementById('runBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const lineNumbers = document.getElementById('lineNumbers');
+const I18N = {
+    en: {
+        brandTitle:"CodeVision Pro", brandSub:"HTML · CSS · JS PLAYGROUND",
+        languageLabel:"Language", fontSizeTip:"Font size", autoRun:"Auto-run",
+        autoRunTip:"Run automatically while typing", newBtn:"New", sampleCode:"Sample code",
+        run:"Run", tabEditor:"Editor", tabPreview:"Preview", codeEditor:"Code Editor",
+        copyTip:"Copy code", downloadTip:"Download HTML", livePreview:"Live Preview",
+        live:"Live", manual:"Manual", fullscreenTip:"Fullscreen", reloadTip:"Reload",
+        console:"Console", clearConsoleTip:"Clear console",
+        consoleEmpty:"console.log output and script errors will appear here",
+        saved:"Saved", saving:"Saving…", characters:"characters", lines:"lines",
+        shortcuts:"Ctrl+Enter to run · Ctrl+S to download",
+        sampleLoaded:"Sample code loaded", editorCleared:"Editor cleared",
+        confirmClear:"Clear the current editor content?", copied:"Code copied successfully",
+        copyFailed:"Copy failed", downloadPrompt:"Enter file name:",
+        downloaded:"File downloaded successfully", previewReloaded:"Preview reloaded",
+        autoRunOn:"Auto-run enabled", autoRunOff:"Auto-run disabled — use the Run button",
+        loading:"Loading…"
+    },
+    de: {
+        brandTitle:"CodeVision Pro", brandSub:"HTML · CSS · JS SPIELPLATZ",
+        languageLabel:"Sprache", fontSizeTip:"Schriftgröße", autoRun:"Automatisch ausführen",
+        autoRunTip:"Beim Tippen automatisch ausführen", newBtn:"Neu", sampleCode:"Beispielcode",
+        run:"Ausführen", tabEditor:"Editor", tabPreview:"Vorschau", codeEditor:"Code-Editor",
+        copyTip:"Code kopieren", downloadTip:"HTML herunterladen", livePreview:"Live-Vorschau",
+        live:"Live", manual:"Manuell", fullscreenTip:"Vollbild", reloadTip:"Neu laden",
+        console:"Konsole", clearConsoleTip:"Konsole leeren",
+        consoleEmpty:"console.log-Ausgaben und Skriptfehler werden hier angezeigt",
+        saved:"Gespeichert", saving:"Wird gespeichert…", characters:"Zeichen", lines:"Zeilen",
+        shortcuts:"Strg+Enter zum Ausführen · Strg+S zum Herunterladen",
+        sampleLoaded:"Beispielcode geladen", editorCleared:"Editor geleert",
+        confirmClear:"Aktuellen Editor-Inhalt löschen?", copied:"Code erfolgreich kopiert",
+        copyFailed:"Kopieren fehlgeschlagen", downloadPrompt:"Dateiname eingeben:",
+        downloaded:"Datei erfolgreich heruntergeladen", previewReloaded:"Vorschau neu geladen",
+        autoRunOn:"Automatisches Ausführen aktiviert",
+        autoRunOff:"Automatisches Ausführen deaktiviert — Button „Ausführen" verwenden",
+        loading:"Wird geladen…"
+    },
+    fa: {
+        brandTitle:"کدویژن پرو", brandSub:"محیط آزمایش HTML · CSS · JS",
+        languageLabel:"زبان", fontSizeTip:"اندازه فونت", autoRun:"اجرای خودکار",
+        autoRunTip:"اجرای خودکار هنگام تایپ", newBtn:"جدید", sampleCode:"نمونه کد",
+        run:"اجرا", tabEditor:"ادیتور", tabPreview:"خروجی", codeEditor:"ویرایشگر کد",
+        copyTip:"کپی کد", downloadTip:"دانلود HTML", livePreview:"خروجی زنده",
+        live:"لایو", manual:"دستی", fullscreenTip:"تمام‌صفحه", reloadTip:"بارگذاری مجدد",
+        console:"کنسول", clearConsoleTip:"پاک کردن کنسول",
+        consoleEmpty:"خروجی console.log و خطاهای اسکریپت اینجا نمایش داده می‌شود",
+        saved:"ذخیره شد", saving:"در حال ذخیره…", characters:"کاراکتر", lines:"خط",
+        shortcuts:"Ctrl+Enter اجرا · Ctrl+S دانلود",
+        sampleLoaded:"نمونه کد پیش‌فرض بارگذاری شد", editorCleared:"ادیتور پاک شد",
+        confirmClear:"محتوای فعلی ادیتور پاک شود؟", copied:"کد با موفقیت کپی شد",
+        copyFailed:"کپی ناموفق بود", downloadPrompt:"نام فایل را وارد کنید:",
+        downloaded:"فایل با موفقیت دانلود شد", previewReloaded:"پیش‌نمایش بارگذاری مجدد شد",
+        autoRunOn:"اجرای خودکار فعال شد",
+        autoRunOff:"اجرای خودکار غیرفعال شد — از دکمه اجرا استفاده کنید",
+        loading:"در حال بارگذاری…"
+    }
+};
+let currentLang = localStorage.getItem('codevision_pro_lang') || 'en';
+function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
 
-    // نمونه کد زیبا و مدرن پیش‌فرض
-    const DEFAULT_CODE = `<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+function applyLanguage(lang){
+    currentLang = I18N[lang] ? lang : 'en';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('lang-fa', currentLang === 'fa');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-tip]').forEach(el => { el.setAttribute('data-tip', t(el.getAttribute('data-i18n-tip'))); });
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+
+    liveBadge.querySelector('span:last-child').textContent = autoRun ? t('live') : t('manual');
+    saveState.textContent = t('saved');
+    const emptyEl = consoleBody.querySelector('.console-empty');
+    if(emptyEl) emptyEl.textContent = t('consoleEmpty');
+    updateStats();
+
+    try{ localStorage.setItem('codevision_pro_lang', currentLang); }catch(e){}
+}
+
+const cm = CodeMirror.fromTextArea(document.getElementById('codeEditor'), {
+    mode: 'htmlmixed',
+    theme: 'dracula',
+    lineNumbers: true,
+    lineWrapping: false,
+    autoCloseBrackets: true,
+    autoCloseTags: true,
+    matchBrackets: true,
+    styleActiveLine: true,
+    foldGutter: true,
+    gutters: ['CodeMirror-linenumbers','CodeMirror-foldgutter'],
+    tabSize: 4,
+    indentUnit: 4,
+    indentWithTabs: false,
+});
+
+let fontSize = 14;
+function applyZoom(){
+    document.documentElement.style.setProperty('--code-size', fontSize + 'px');
+    document.getElementById('zoomVal').textContent = fontSize + 'px';
+    cm.refresh();
+}
+
+const resultFrame = document.getElementById('resultFrame');
+const runBtn = document.getElementById('runBtn');
+const resetBtn = document.getElementById('resetBtn');
+const clearBtn = document.getElementById('clearBtn');
+const copyBtn = document.getElementById('copyBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const refreshBtn = document.getElementById('refreshBtn');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+const autoRunToggle = document.getElementById('autoRunToggle');
+const liveBadge = document.getElementById('liveBadge');
+const frameOverlay = document.getElementById('frameOverlay');
+const consolePanel = document.getElementById('consolePanel');
+const consoleBody = document.getElementById('consoleBody');
+const consoleHead = document.getElementById('consoleHead');
+const consoleCount = document.getElementById('consoleCount');
+const toggleConsoleBtn = document.getElementById('toggleConsoleBtn');
+const clearConsoleBtn = document.getElementById('clearConsoleBtn');
+const saveState = document.getElementById('saveState');
+const saveIcon = document.getElementById('saveIcon');
+const charCount = document.getElementById('charCount');
+const lineCount = document.getElementById('lineCount');
+const previewPanel = document.getElementById('previewPanel');
+const editorPanel = document.getElementById('editorPanel');
+const tabEditor = document.getElementById('tabEditor');
+const tabPreview = document.getElementById('tabPreview');
+
+let autoRun = true;
+let errorCount = 0;
+
+function toast(msg, isErr){
+    let el = document.querySelector('.toast');
+    if(!el){ el = document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
+    el.classList.toggle('err', !!isErr);
+    el.innerHTML = `<i class="fas ${isErr ? 'fa-circle-exclamation':'fa-check-circle'}"></i><span></span>`;
+    el.querySelector('span').textContent = msg;
+    requestAnimationFrame(()=>el.classList.add('show'));
+    clearTimeout(el._t);
+    el._t = setTimeout(()=>el.classList.remove('show'), 2400);
+}
+
+window.addEventListener('message', (e)=>{
+    if(!e.data || e.data.__cv !== true) return;
+    if(e.data.type === 'log') addConsoleLine(e.data.level, e.data.text);
+});
+
+function addConsoleLine(level, text){
+    const empty = consoleBody.querySelector('.console-empty');
+    if(empty) empty.remove();
+    const icon = level === 'error' ? 'fa-circle-xmark' : level === 'warn' ? 'fa-triangle-exclamation' : 'fa-angle-right';
+    const line = document.createElement('div');
+    line.className = 'console-line ' + level;
+    line.innerHTML = `<i class="fas ${icon}"></i><span></span>`;
+    line.querySelector('span').textContent = text;
+    consoleBody.appendChild(line);
+    consoleBody.scrollTop = consoleBody.scrollHeight;
+    if(level === 'error'){
+        errorCount++;
+        consoleCount.textContent = errorCount;
+        consoleCount.classList.add('show');
+    }
+}
+
+function resetConsole(){
+    errorCount = 0;
+    consoleCount.textContent = '0';
+    consoleCount.classList.remove('show');
+    consoleBody.innerHTML = '';
+    const empty = document.createElement('div');
+    empty.className = 'console-empty';
+    empty.textContent = t('consoleEmpty');
+    consoleBody.appendChild(empty);
+}
+
+clearConsoleBtn.addEventListener('click', (e)=>{ e.stopPropagation(); resetConsole(); });
+
+let consoleCollapsed = false;
+consoleHead.addEventListener('click', ()=>{
+    consoleCollapsed = !consoleCollapsed;
+    consolePanel.classList.toggle('collapsed', consoleCollapsed);
+    toggleConsoleBtn.querySelector('i').style.transform = consoleCollapsed ? 'rotate(-90deg)' : 'rotate(0)';
+});
+
+const CONSOLE_BRIDGE = `
+<script>
+(function(){
+    function send(level, args){
+        try{
+            var text = args.map(function(a){
+                if(a instanceof Error) return a.message;
+                if(typeof a === 'object') { try { return JSON.stringify(a); } catch(e){ return String(a); } }
+                return String(a);
+            }).join(' ');
+            parent.postMessage({__cv:true, type:'log', level:level, text:text}, '*');
+        }catch(e){}
+    }
+    ['log','warn','error','info'].forEach(function(level){
+        var orig = console[level];
+        console[level] = function(){
+            send(level === 'info' ? 'log' : level, Array.prototype.slice.call(arguments));
+            orig.apply(console, arguments);
+        };
+    });
+    window.addEventListener('error', function(e){
+        send('error', [e.message + ' (line ' + e.lineno + ')']);
+    });
+    window.addEventListener('unhandledrejection', function(e){
+        send('error', ['Promise rejected: ' + e.reason]);
+    });
+})();
+<\/script>
+`;
+
+const DEFAULT_CODE = `<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دمو گرافیکی مدرن</title>
-    <!-- Font Awesome برای آیکون‌ها -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: system-ui, 'Segoe UI', Tahoma, sans-serif;
-            background: linear-gradient(145deg, #f0f4ff 0%, #d9e2fa 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(12px);
-            border-radius: 32px;
-            padding: 2rem;
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            width: 100%;
-            max-width: 600px;
-            transition: all 0.3s;
-            text-align: center;
-        }
-        h1 {
-            font-size: 2.2rem;
-            background: linear-gradient(120deg, #1e1a5e, #4c1d95);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 1rem;
-        }
-        .neon-btn {
-            background: #4f46e5;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 60px;
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            margin-top: 1.5rem;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 8px 14px rgba(79, 70, 229, 0.3);
-        }
-        .neon-btn:hover {
-            transform: scale(1.03);
-            background: #6366f1;
-            box-shadow: 0 12px 22px rgba(99, 102, 241, 0.4);
-        }
-        .counter-panel {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 20px;
-            padding: 1rem;
-            margin-top: 1.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-        }
-        .count-display {
-            font-size: 2.4rem;
-            font-weight: 800;
-            background: #0f172a;
-            padding: 0.2rem 1.2rem;
-            border-radius: 12px;
-            color: #facc15;
-            font-family: monospace;
-        }
-        p {
-            margin-top: 1rem;
-            color: #1e293b;
-            font-weight: 500;
-        }
-        .animated-bg {
-            width: 100%;
-            height: 6px;
-            background: linear-gradient(90deg, #4f46e5, #f97316, #4f46e5);
-            background-size: 200% auto;
-            animation: shine 2s linear infinite;
-            border-radius: 4px;
-            margin-top: 1.5rem;
-        }
-        @keyframes shine {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
-        }
-        i {
-            margin-left: 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Modern Graphic Demo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family: system-ui, 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(145deg, #f0f4ff 0%, #d9e2fa 100%);
+        min-height: 100vh; display:flex; align-items:center; justify-content:center; padding:2rem;
+    }
+    .glass-card {
+        background: rgba(255,255,255,.25); backdrop-filter: blur(12px);
+        border-radius: 32px; padding: 2rem; box-shadow: 0 25px 45px rgba(0,0,0,.15);
+        border: 1px solid rgba(255,255,255,.5); width:100%; max-width:600px; text-align:center;
+    }
+    h1 {
+        font-size: 2.2rem;
+        background: linear-gradient(120deg, #1e1a5e, #4c1d95);
+        -webkit-background-clip: text; background-clip:text; color: transparent;
+        margin-bottom: 1rem;
+    }
+    .neon-btn {
+        background:#4f46e5; border:none; padding:12px 28px; border-radius:60px; color:#fff;
+        font-weight:bold; font-size:1rem; margin-top:1.5rem; cursor:pointer;
+        box-shadow: 0 8px 14px rgba(79,70,229,.3); transition:.2s;
+    }
+    .neon-btn:hover { transform:scale(1.03); background:#6366f1; }
+    .counter-panel {
+        background: rgba(0,0,0,.05); border-radius:20px; padding:1rem; margin-top:1.8rem;
+        display:flex; align-items:center; justify-content:center; gap:20px;
+    }
+    .count-display {
+        font-size:2.4rem; font-weight:800; background:#0f172a; padding:.2rem 1.2rem;
+        border-radius:12px; color:#facc15; font-family:monospace;
+    }
+    p { margin-top:1rem; color:#1e293b; font-weight:500; }
+</style>
 </head>
 <body>
 <div class="glass-card">
-    <h1><i class="fas fa-crown"></i> کدویژن استودیو</h1>
-    <p>✨ محیط تعاملی گرافیکی | خروجی زنده ✨</p>
-    <div class="animated-bg"></div>
+    <h1><i class="fas fa-crown"></i> CodeVision Studio</h1>
+    <p>An interactive graphic environment with a live preview</p>
     <div class="counter-panel">
-        <span style="font-weight: bold;">شمارش کلیک:</span>
+        <span style="font-weight:bold;">Click count:</span>
         <span class="count-display" id="clickCounter">0</span>
-        <button class="neon-btn" id="magicBtn"><i class="fas fa-hand-peace"></i> کلیک کن!</button>
+        <button class="neon-btn" id="magicBtn">Click me!</button>
     </div>
-    <p style="margin-top: 1.2rem;"><i class="fas fa-code-branch"></i> با جاوااسکریپت پویا و CSS مدرن</p>
-    <p><i class="fas fa-mobile-alt"></i> طراحی واکنش‌گرا و شیشه‌ای</p>
 </div>
 <script>
     let count = 0;
     const counterSpan = document.getElementById('clickCounter');
-    const btn = document.getElementById('magicBtn');
-    if (btn) {
-        btn.addEventListener('click', () => {
-            count++;
-            counterSpan.innerText = count;
-            counterSpan.style.transform = 'scale(1.2)';
-            setTimeout(() => { if (counterSpan) counterSpan.style.transform = 'scale(1)'; }, 150);
-        });
-    }
-    console.log("CodeVision environment is ready! 🚀");
+    document.getElementById('magicBtn').addEventListener('click', () => {
+        count++;
+        counterSpan.innerText = count;
+        console.log('Click number ' + count);
+        if (count === 5) console.warn('You reached 5 clicks!');
+    });
+    console.log('CodeVision is ready 🚀');
 <\/script>
 </body>
 </html>`;
 
-    // سیستم نمایش نوتیفیکیشن اختصاصی و زیبا
-    function showNotification(message) {
-        let notif = document.querySelector('.custom-notification');
-        if (!notif) {
-            notif = document.createElement('div');
-            notif.className = 'custom-notification';
-            document.body.appendChild(notif);
-        }
-        notif.innerHTML = `<i class="fas fa-check-circle"></i> <span>${message}</span>`;
-        
-        // نمایش نوتیفیکیشن با انیمیشن ورود
-        setTimeout(() => {
-            notif.classList.add('show');
-        }, 10);
-
-        // پاک کردن تایمر قبلی (در صورت زدن مکرر دکمه)
-        clearTimeout(notif.timeoutId);
-
-        // پنهان‌سازی بعد از ۲.۵ ثانیه
-        notif.timeoutId = setTimeout(() => {
-            notif.classList.remove('show');
-        }, 2500);
+function renderCode(){
+    const code = cm.getValue();
+    let fullDocument = code;
+    if(!code.trim().toLowerCase().includes('<html')){
+        fullDocument = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+        <base target="_blank">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <style>body{margin:0;padding:20px;background:#fff;font-family:system-ui,sans-serif;}</style>
+        ${CONSOLE_BRIDGE}
+        </head><body>${code}</body></html>`;
+    } else {
+        fullDocument = code.includes('</head>')
+            ? code.replace('</head>', CONSOLE_BRIDGE + '</head>')
+            : CONSOLE_BRIDGE + code;
     }
+    resetConsole();
+    frameOverlay.classList.add('show');
+    resultFrame.srcdoc = fullDocument;
+    setTimeout(()=>frameOverlay.classList.remove('show'), 250);
+}
 
-    // به‌روزرسانی تعداد خطوط سمت چپ ویرایشگر
-    function updateLineNumbers() {
-        const lines = editorTextarea.value.split('\n');
-        const lineCount = Math.max(1, lines.length);
-        let lineNumbersContent = '';
-        for (let i = 1; i <= lineCount; i++) {
-            lineNumbersContent += i + '\n';
-        }
-        lineNumbers.textContent = lineNumbersContent;
+function loadDefaultCode(){
+    cm.setValue(DEFAULT_CODE);
+    renderCode();
+}
+
+function runCode(){
+    renderCode();
+    runBtn.style.transform = 'scale(.96)';
+    setTimeout(()=> runBtn.style.transform = '', 120);
+}
+
+function updateStats(){
+    const val = cm.getValue();
+    charCount.textContent = val.length + ' ' + t('characters');
+    lineCount.textContent = cm.lineCount() + ' ' + t('lines');
+}
+
+let renderTimer, saveTimer;
+cm.on('change', ()=>{
+    updateStats();
+    saveIcon.className = 'fas fa-circle-notch fa-spin';
+    saveIcon.style.color = 'var(--warn)';
+    saveState.textContent = t('saving');
+
+    if(autoRun){
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(renderCode, 600);
     }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(()=>{
+        try{ localStorage.setItem('codevision_pro_code', cm.getValue()); }catch(e){}
+        saveIcon.className = 'fas fa-check-circle';
+        saveIcon.style.color = '';
+        saveState.textContent = t('saved');
+    }, 500);
+});
 
-    // همگام‌سازی اسکرول ستون خطوط با اسکرول کادر متنی اصلی
-    editorTextarea.addEventListener('scroll', () => {
-        lineNumbers.scrollTop = editorTextarea.scrollTop;
-    });
+runBtn.addEventListener('click', runCode);
 
-    // تابع رندر کردن کد در iframe
-    function renderCode() {
-        let code = editorTextarea.value;
-        let fullDocument = code;
+resetBtn.addEventListener('click', ()=>{
+    loadDefaultCode();
+    try{ localStorage.setItem('codevision_pro_code', DEFAULT_CODE); }catch(e){}
+    toast(t('sampleLoaded'));
+});
 
-        // اگر کاربر تگ استاندارد html را نزده بود، یک Wrapper ایمن بساز
-        if (!code.trim().toLowerCase().includes('<html')) {
-            fullDocument = `<!DOCTYPE html>
-            <html lang="fa" dir="rtl">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <base target="_blank">
-                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-                <style>
-                    body {
-                        margin: 0;
-                        padding: 20px;
-                        background: #fff;
-                        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                    }
-                </style>
-            </head>
-            <body>${code}</body>
-            </html>`;
-        }
-        resultFrame.srcdoc = fullDocument;
+clearBtn.addEventListener('click', ()=>{
+    if(cm.getValue().trim() && !confirm(t('confirmClear'))) return;
+    cm.setValue('');
+    renderCode();
+    toast(t('editorCleared'));
+});
+
+copyBtn.addEventListener('click', ()=>{
+    navigator.clipboard.writeText(cm.getValue())
+        .then(()=>toast(t('copied')))
+        .catch(()=>toast(t('copyFailed'), true));
+});
+
+downloadBtn.addEventListener('click', ()=>{
+    const name = prompt(t('downloadPrompt'), 'codevision-project.html') || 'codevision-project.html';
+    const blob = new Blob([cm.getValue()], {type:'text/html;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name.endsWith('.html') ? name : name + '.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast(t('downloaded'));
+});
+
+refreshBtn.addEventListener('click', ()=>{ renderCode(); toast(t('previewReloaded')); });
+
+fullscreenBtn.addEventListener('click', ()=>{
+    if(!document.fullscreenElement){
+        previewPanel.requestFullscreen?.();
+    } else {
+        document.exitFullscreen?.();
     }
+});
+document.addEventListener('fullscreenchange', ()=>{
+    fullscreenBtn.innerHTML = document.fullscreenElement
+        ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+});
 
-    // بازنشانی کد به مقدار پیش‌فرض
-    function loadDefaultCode() {
-        editorTextarea.value = DEFAULT_CODE;
-        renderCode();
-        updateLineNumbers();
-    }
+autoRunToggle.addEventListener('click', ()=>{
+    autoRun = !autoRun;
+    autoRunToggle.classList.toggle('active', autoRun);
+    liveBadge.classList.toggle('paused', !autoRun);
+    liveBadge.querySelector('span:last-child').textContent = autoRun ? t('live') : t('manual');
+    toast(autoRun ? t('autoRunOn') : t('autoRunOff'));
+});
 
-    // تابع دکمه ران
-    function runCode() {
-        renderCode();
-        runBtn.style.transform = 'scale(0.97)';
-        setTimeout(() => { runBtn.style.transform = ''; }, 120);
-    }
+document.getElementById('zoomIn').addEventListener('click', ()=>{ fontSize = Math.min(24, fontSize+1); applyZoom(); });
+document.getElementById('zoomOut').addEventListener('click', ()=>{ fontSize = Math.max(10, fontSize-1); applyZoom(); });
 
-    // اجرای کد با کلیک دکمه
-    runBtn.addEventListener('click', runCode);
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));
+});
 
-    // بازنشانی نمونه پیش‌فرض و ذخیره‌سازی مجدد آن
-    resetBtn.addEventListener('click', () => {
-        loadDefaultCode();
-        try {
-            localStorage.setItem('codevision_saved_code', DEFAULT_CODE);
-        } catch(e) {}
-        showNotification('کد پیش‌فرض با موفقیت بارگذاری شد');
-    });
+tabEditor.addEventListener('click', ()=>{
+    editorPanel.classList.add('mobile-active'); previewPanel.classList.remove('mobile-active');
+    tabEditor.classList.add('active'); tabPreview.classList.remove('active');
+    cm.refresh();
+});
+tabPreview.addEventListener('click', ()=>{
+    previewPanel.classList.add('mobile-active'); editorPanel.classList.remove('mobile-active');
+    tabPreview.classList.add('active'); tabEditor.classList.remove('active');
+});
 
-    // مدیریت کپی کد در کلیپ‌بورد
-    copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(editorTextarea.value)
-            .then(() => {
-                showNotification('کد با موفقیت کپی شد');
-            })
-            .catch(() => {
-                editorTextarea.select();
-                document.execCommand('copy');
-                showNotification('کد با موفقیت کپی شد');
-            });
-    });
+const divider = document.getElementById('divider');
+let dragging = false, startX = 0, startEditorWidth = 0, startPreviewWidth = 0, editorIsLeft = true;
 
-    // مدیریت دانلود کد به عنوان فایل HTML
-    downloadBtn.addEventListener('click', () => {
-        const code = editorTextarea.value;
-        const blob = new Blob([code], { type: 'text/html;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'codevision-project.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showNotification('فایل HTML با موفقیت دانلود شد');
-    });
+divider.addEventListener('mousedown', (e)=>{
+    dragging = true;
+    divider.classList.add('dragging');
+    document.body.style.userSelect = 'none';
+    startX = e.clientX;
+    startEditorWidth = editorPanel.getBoundingClientRect().width;
+    startPreviewWidth = previewPanel.getBoundingClientRect().width;
+    editorIsLeft = editorPanel.getBoundingClientRect().left < previewPanel.getBoundingClientRect().left;
+});
+window.addEventListener('mousemove', (e)=>{
+    if(!dragging) return;
+    const delta = e.clientX - startX;
+    const signedDelta = editorIsLeft ? delta : -delta;
+    let newEditorWidth = startEditorWidth + signedDelta;
+    const total = startEditorWidth + startPreviewWidth;
+    newEditorWidth = Math.max(220, Math.min(total - 220, newEditorWidth));
+    editorPanel.style.flex = 'none';
+    previewPanel.style.flex = 'none';
+    editorPanel.style.width = newEditorWidth + 'px';
+    previewPanel.style.width = (total - newEditorWidth) + 'px';
+});
+window.addEventListener('mouseup', ()=>{
+    if(!dragging) return;
+    dragging = false; divider.classList.remove('dragging'); document.body.style.userSelect = '';
+    cm.refresh();
+});
 
-    // افزودن قابلیت فرورفتگی با کلید Tab
-    editorTextarea.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') {
-            e.preventDefault();
-            const start = editorTextarea.selectionStart;
-            const end = editorTextarea.selectionEnd;
+cm.setOption('extraKeys', {
+    'Ctrl-Enter': runCode,
+    'Cmd-Enter': runCode,
+    'Ctrl-S': ()=>{ downloadBtn.click(); },
+    'Cmd-S': ()=>{ downloadBtn.click(); },
+});
 
-            // قرار دادن ۴ فاصله به جای پرش فوکوس
-            editorTextarea.value = editorTextarea.value.substring(0, start) + "    " + editorTextarea.value.substring(end);
-            editorTextarea.selectionStart = editorTextarea.selectionEnd = start + 4;
-            
-            // شبیه‌سازی تغییر متن برای فعال شدن ذخیره و رندر خودکار
-            editorTextarea.dispatchEvent(new Event('input'));
-        }
-    });
+function init(){
+    const saved = localStorage.getItem('codevision_pro_code');
+    if(saved && saved.trim().length > 10){ cm.setValue(saved); }
+    else { cm.setValue(DEFAULT_CODE); }
+    applyZoom();
+    applyLanguage(currentLang);
+    renderCode();
+}
+init();
 
-    // میانبرهای صفحه کلید (Ctrl+Enter یا Cmd+Enter برای اجرا)
-    editorTextarea.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-            e.preventDefault();
-            runCode();
-        }
-    });
-
-    // مدیریت ذخیره و رندر هم‌زمان به همراه محدودسازی فرکانس (Debouncing ادغام‌شده)
-    let typingTimer;
-    let saveTimer;
-
-    editorTextarea.addEventListener('input', () => {
-        // بروزرسانی آنی شماره خطوط
-        updateLineNumbers();
-        
-        // رندر خودکار خروجی پس از ۵۵۰ میلی‌ثانیه توقف در تایپ
-        clearTimeout(typingTimer);
-        typingTimer = setTimeout(() => {
-            renderCode();
-        }, 550);
-        
-        // ذخیره محلی خودکار پس از ۸۰۰ میلی‌ثانیه توقف در تایپ
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => {
-            try {
-                localStorage.setItem('codevision_saved_code', editorTextarea.value);
-            } catch(e) {}
-        }, 800);
-    });
-
-    // لود نهایی در هنگام راه‌اندازی اولیه صفحه
-    function loadSavedOrDefault() {
-        const savedCode = localStorage.getItem('codevision_saved_code');
-        if (savedCode && savedCode.trim().length > 10) {
-            editorTextarea.value = savedCode;
-            renderCode();
-            updateLineNumbers();
-        } else {
-            loadDefaultCode();
-        }
-    }
-    loadSavedOrDefault();
-
-    // اعلان خوش‌آمدگویی توسعه‌دهنده در کنسول
-    console.log('%c✨ CodeVision : ویرایشگر آنلاین حرفه‌ای با خروجی زنده ✨', 'color: #a855f7; font-size: 14px; font-weight: bold;');
-    console.log('کد خود را بنویسید و خروجی را تماشا کنید | Ctrl+Enter برای اجرای دستی');
+console.log('%c✨ CodeVision Pro ready ✨', 'color:#a855f7;font-size:13px;font-weight:bold;');
 </script>
 </body>
 </html>
